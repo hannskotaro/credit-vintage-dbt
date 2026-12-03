@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_contracts
+    description: "Contratos de credito originados com safra mensal e faixa de score."
+    columns:
+      - name: contract_id
+        tests: [unique, not_null]
+      - name: product
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["CONSIGNADO_CLT", "SAQUE_FGTS", "VEICULOS"]
+      - name: funding_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["ASSIGNED", "ON_BALANCE"]
+
+  - name: stg_installments
+    description: "Parcelas com calculo de DPD em aberto na data-base (as_of_date)."
+    columns:
+      - name: installment_id
+        tests: [unique, not_null]
+      - name: contract_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_contracts')
+                field: contract_id
+
+  - name: stg_assignments
+    description: "Lotes de cessao para FIDCs e series de debentures."
+    columns:
+      - name: assignment_batch_id
+        tests: [unique, not_null]
+      - name: vehicle_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["FIDC", "DEBENTURE"]

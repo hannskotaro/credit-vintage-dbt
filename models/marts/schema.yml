@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: mart_vintage_credit_curves
+    description: "Curvas de inadimplencia por safra de originacao (Over 15/30/90 e FPD)."
+    columns:
+      - name: origination_cohort
+        tests: [not_null]
+      - name: contracts_count
+        tests: [not_null]
+
+  - name: mart_fidc_assignment_recon
+    description: "Conciliacao contrato a contrato entre lotes cedidos (FIDC/Debentures) e saldo de carteira."
+    columns:
+      - name: assignment_batch_id
+        tests: [unique, not_null]
+      - name: pv_diff
+        tests: [not_null]
